@@ -1,7 +1,13 @@
 package types
 
-import "time"
+import (
+	"math/big"
+	"time"
 
+	"github.com/libp2p/go-libp2p/core/peer"
+)
+
+// Side represents buy or sell.
 type Side uint8
 
 const (
@@ -20,6 +26,7 @@ func (s Side) String() string {
 	}
 }
 
+// OrderStatus tracks the lifecycle of an order.
 type OrderStatus uint8
 
 const (
@@ -29,12 +36,26 @@ const (
 	OrderStatusCanceled OrderStatus = 3
 )
 
+// Order represents a trading order submitted by a trader.
 type Order struct {
-	ID        string    `json:"id"`
-	Pair      string    `json:"pair"`
-	Side      Side      `json:"side"`
-	Trader    string    `json:"trader"`
-	Nonce     uint64    `json:"nonce"`
-	Signature []byte    `json:"signature,omitempty"`
+	ID        string   `json:"id"`
+	Pair      string   `json:"pair"`
+	Side      Side     `json:"side"`
+	Price     *big.Int `json:"price"`
+	Amount    *big.Int `json:"amount"`
+	Trader    string   `json:"trader"`
+	Nonce     uint64   `json:"nonce"`
+	Signature []byte   `json:"signature,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
+}
+
+// MatchedOrder represents two orders matched by the leader.
+type MatchedOrder struct {
+	ID        string    `json:"id"`
+	BuyOrder  Order     `json:"buy_order"`
+	SellOrder Order     `json:"sell_order"`
+	Price     *big.Int  `json:"price"`
+	Amount    *big.Int  `json:"amount"`
+	MatchedAt time.Time `json:"matched_at"`
+	MatchedBy peer.ID   `json:"matched_by"`
 }
