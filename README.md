@@ -41,3 +41,13 @@ leader = sorted_peers[sha256(epoch || sorted_peer_ids) % N]
 ```
 
 All nodes compute the same result. Leader rotates each epoch.
+
+## Design Decisions
+
+| Decision | Rationale |
+|----------|-----------|
+| Leader-based matching | Avoids conflicts. One node matches, others verify. |
+| 2/3 threshold | Standard BFT. Tolerates up to 1/3 byzantine nodes. |
+| libp2p | Production-grade P2P. GossipSub + Kademlia DHT. |
+| Deterministic election | No consensus overhead. |
+| Channel-based architecture | Decoupled, testable components. |
