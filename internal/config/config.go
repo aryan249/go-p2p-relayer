@@ -1,6 +1,11 @@
 package config
 
-import "time"
+import (
+	"fmt"
+	"time"
+
+	"github.com/spf13/viper"
+)
 
 type Config struct {
 	ListenAddrs          []string      `mapstructure:"listen_addrs"`
@@ -14,4 +19,37 @@ type Config struct {
 	MaxConcurrentWorkers int           `mapstructure:"max_concurrent_workers"`
 	EpochDuration        time.Duration `mapstructure:"epoch_duration"`
 	PrivateKeyPath       string        `mapstructure:"private_key_path"`
+}
+
+func setDefaults() {
+	viper.SetDefault("listen_addrs", []string{"/ip4/0.0.0.0/tcp/9000"})
+	viper.SetDefault("bootstrap_peers", []string{})
+	viper.SetDefault("database_url", "postgres://relayer:relayer@localhost:5432/relayer?sslmode=disable")
+	viper.SetDefault("log_level", "info")
+	viper.SetDefault("enable_mdns", true)
+	viper.SetDefault("matching_interval", "5s")
+	viper.SetDefault("threshold_numerator", 2)
+	viper.SetDefault("threshold_denominator", 3)
+	viper.SetDefault("max_concurrent_workers", 100)
+	viper.SetDefault("epoch_duration", "30s")
+	viper.SetDefault("private_key_path", "")
+}
+
+func Load(path string) (*Config, error) {
+	setDefaults()
+	viper.SetEnvPrefix("RELAYER")
+	viper.AutomaticEnv()
+
+	if path != "" {
+		viper.SetConfigFile(path)
+		if err := viper.ReadInConfig(); err != nil {
+			return nil, fmt.Errorf("reading config: %w", err)
+		}
+	}
+
+	var cfg Config
+	if err := viper.Unmarshal(&cfg); err != nil {
+		return nil, fmt.Errorf("unmarshaling config: %w", err)
+	}
+	return &cfg, nil
 }
