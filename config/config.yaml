@@ -10,3 +10,6 @@ matching_interval: "5s"
 threshold_numerator: 2
 threshold_denominator: 3
 max_concurrent_workers: 100
+
+epoch_duration: "30s"
+private_key_path: ""
