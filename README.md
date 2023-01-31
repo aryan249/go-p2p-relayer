@@ -51,3 +51,19 @@ All nodes compute the same result. Leader rotates each epoch.
 | libp2p | Production-grade P2P. GossipSub + Kademlia DHT. |
 | Deterministic election | No consensus overhead. |
 | Channel-based architecture | Decoupled, testable components. |
+
+## Getting Started
+
+### Prerequisites
+- Go 1.22+
+- PostgreSQL 16+ (optional)
+
+### Build
+```bash
+make build
+```
+
+### Run
+```bash
+./bin/relayer start
+```
