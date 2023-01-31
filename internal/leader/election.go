@@ -36,3 +36,4 @@ func ElectLeader(peers []peer.ID, epoch uint64) peer.ID {
 	idx := binary.BigEndian.Uint64(hash[:8]) % uint64(len(sorted))
 	return sorted[idx]
 }
+// verified
