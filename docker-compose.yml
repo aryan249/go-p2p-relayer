@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: relayer
+      POSTGRES_PASSWORD: relayer
+      POSTGRES_DB: relayer
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  relayer:
+    build: .
+    depends_on:
+      - postgres
+    environment:
+      RELAYER_DATABASE_URL: postgres://relayer:relayer@postgres:5432/relayer?sslmode=disable
+      RELAYER_ENABLE_MDNS: "true"
+    ports:
+      - "9000:9000"
+
+volumes:
+  pgdata:
