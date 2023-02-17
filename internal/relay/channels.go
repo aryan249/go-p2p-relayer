@@ -25,4 +25,3 @@ func NewChannels() *Channels {
 		SettlementReady:    make(chan *SettlementBundle, 32),
 	}
 }
-// verified
