@@ -8,6 +8,8 @@ import (
 	"github.com/libp2p/go-libp2p/core/peer"
 )
 
+// ElectLeader deterministically selects a leader from the peer set for a given epoch.
+// All nodes compute the same result without coordination.
 func ElectLeader(peers []peer.ID, epoch uint64) peer.ID {
 	if len(peers) == 0 {
 		return ""

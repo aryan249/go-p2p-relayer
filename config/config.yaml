@@ -1,15 +1,21 @@
 listen_addrs:
   - "/ip4/0.0.0.0/tcp/9000"
+
 bootstrap_peers: []
+
 database_url: "postgres://relayer:relayer@localhost:5432/relayer?sslmode=disable"
+
 log_level: "info"
 
 enable_mdns: true
+
 matching_interval: "5s"
 
 threshold_numerator: 2
 threshold_denominator: 3
+
 max_concurrent_workers: 100
 
 epoch_duration: "30s"
+
 private_key_path: ""
