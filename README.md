@@ -31,3 +31,13 @@ The network requires a supermajority (2/3 + 1) of validators to sign a matched o
 - With N validators, threshold is ceil(2N/3)
 - For 3 nodes: need 2 signatures
 - For 6 nodes: need 4 signatures
+
+## Leader Election
+
+Deterministic election without coordination:
+
+```
+leader = sorted_peers[sha256(epoch || sorted_peer_ids) % N]
+```
+
+All nodes compute the same result. Leader rotates each epoch.
