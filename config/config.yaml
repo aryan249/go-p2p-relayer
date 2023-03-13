@@ -6,3 +6,7 @@ log_level: "info"
 
 enable_mdns: true
 matching_interval: "5s"
+
+threshold_numerator: 2
+threshold_denominator: 3
+max_concurrent_workers: 100
