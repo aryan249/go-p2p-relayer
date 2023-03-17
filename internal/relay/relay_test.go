@@ -34,3 +34,11 @@ func TestNew(t *testing.T) {
 	assert.NotNil(t, r)
 	assert.Equal(t, h.ID(), r.Host().ID())
 }
+
+func TestChannels(t *testing.T) {
+	ch := NewChannels()
+	assert.NotNil(t, ch.IncomingOrders)
+	assert.NotNil(t, ch.MatchedOrders)
+	assert.NotNil(t, ch.OutgoingSignatures)
+	assert.NotNil(t, ch.SettlementReady)
+}
