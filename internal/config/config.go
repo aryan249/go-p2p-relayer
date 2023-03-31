@@ -7,6 +7,7 @@ import (
 	"github.com/spf13/viper"
 )
 
+// Config holds all configuration for the relayer node.
 type Config struct {
 	ListenAddrs          []string      `mapstructure:"listen_addrs"`
 	BootstrapPeers       []string      `mapstructure:"bootstrap_peers"`
@@ -35,8 +36,10 @@ func setDefaults() {
 	viper.SetDefault("private_key_path", "")
 }
 
+// Load reads configuration from the given YAML file path.
 func Load(path string) (*Config, error) {
 	setDefaults()
+
 	viper.SetEnvPrefix("RELAYER")
 	viper.AutomaticEnv()
 
@@ -51,5 +54,26 @@ func Load(path string) (*Config, error) {
 	if err := viper.Unmarshal(&cfg); err != nil {
 		return nil, fmt.Errorf("unmarshaling config: %w", err)
 	}
+
+	if err := validate(&cfg); err != nil {
+		return nil, err
+	}
+
 	return &cfg, nil
+}
+
+func validate(cfg *Config) error {
+	if len(cfg.ListenAddrs) == 0 {
+		return fmt.Errorf("at least one listen address required")
+	}
+	if cfg.ThresholdDenominator == 0 {
+		return fmt.Errorf("threshold_denominator cannot be zero")
+	}
+	if cfg.ThresholdNumerator > cfg.ThresholdDenominator {
+		return fmt.Errorf("threshold_numerator cannot exceed threshold_denominator")
+	}
+	if cfg.MaxConcurrentWorkers <= 0 {
+		return fmt.Errorf("max_concurrent_workers must be positive")
+	}
+	return nil
 }
