@@ -1,0 +1,5 @@
+listen_addrs:
+  - "/ip4/0.0.0.0/tcp/9000"
+bootstrap_peers: []
+database_url: "postgres://relayer:relayer@localhost:5432/relayer?sslmode=disable"
+log_level: "info"
