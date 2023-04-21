@@ -67,3 +67,17 @@ make build
 ```bash
 ./bin/relayer start
 ```
+
+## Multi-Node Local Setup
+
+Terminal 1:
+```bash
+./bin/relayer start --config config/config.yaml
+```
+
+Terminal 2:
+```bash
+./bin/relayer start --config config-b.yaml
+```
+
+mDNS auto-discovers peers on the same LAN.
