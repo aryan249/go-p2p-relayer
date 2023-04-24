@@ -37,3 +37,4 @@ func (p *Pool) Wait() {
 func (p *Pool) Running() int {
 	return len(p.sem)
 }
+// verified
