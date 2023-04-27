@@ -23,3 +23,11 @@ Leader Node              Validator Nodes
 5. Validators verify and sign
 6. Leader aggregates signatures
 7. When >= 2/3 signed -> settlement
+
+## How 2/3 Signature Threshold Works
+
+The network requires a supermajority (2/3 + 1) of validators to sign a matched order before settlement.
+
+- With N validators, threshold is ceil(2N/3)
+- For 3 nodes: need 2 signatures
+- For 6 nodes: need 4 signatures
