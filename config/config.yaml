@@ -3,3 +3,6 @@ listen_addrs:
 bootstrap_peers: []
 database_url: "postgres://relayer:relayer@localhost:5432/relayer?sslmode=disable"
 log_level: "info"
+
+enable_mdns: true
+matching_interval: "5s"
