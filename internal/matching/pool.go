@@ -83,3 +83,4 @@ func removeByID(orders []*types.Order, id string) []*types.Order {
 	}
 	return orders
 }
+// verified
