@@ -42,3 +42,24 @@ func TestDispatcher_HandleOrderMessage(t *testing.T) {
 		t.Fatal("timeout")
 	}
 }
+
+func TestDispatcher_SkipSelfMessages(t *testing.T) {
+	h, err := libp2p.New(libp2p.ListenAddrStrings("/ip4/127.0.0.1/tcp/0"))
+	require.NoError(t, err)
+	defer h.Close()
+
+	received := make(chan *types.Order, 1)
+	d := NewDispatcher(h,
+		func(_ context.Context, o *types.Order) { received <- o },
+		nil, nil, nil,
+	)
+
+	msg := &ps.Message{Message: &pb.Message{Data: []byte("anything")}, ReceivedFrom: h.ID()}
+	d.HandleMessage(context.Background(), msg)
+
+	select {
+	case <-received:
+		t.Fatal("should not receive own message")
+	case <-time.After(100 * time.Millisecond):
+	}
+}
